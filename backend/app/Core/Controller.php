@@ -1,0 +1,3 @@
+<?php
+namespace App\Core;
+abstract class Controller {protected function tenant(array $user):int{if(!empty($user['institution_id']))return (int)$user['institution_id'];throw new \RuntimeException('NO_INSTITUTION_SCOPE',403);}protected function audit(array $user,string $action,string $resourceType,int|null $resourceId,array $metadata=[]):void{ $db=Database::conn();$st=$db->prepare('INSERT INTO activity_logs(institution_id,user_id,action,resource_type,resource_id,metadata,ip_address,user_agent) VALUES(?,?,?,?,?,?,?,?)');$st->execute([$user['institution_id']??null,$user['id']??null,$action,$resourceType,$resourceId,json_encode($metadata),Request::ip(),Request::userAgent()]);}}

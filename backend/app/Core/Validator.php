@@ -1,0 +1,3 @@
+<?php
+namespace App\Core;
+final class Validator {public static function validate(array $data,array $rules):array{$errors=[];foreach($rules as $field=>$ruleString){$value=$data[$field]??null;$rules=explode('|',$ruleString);foreach($rules as $rule){if($rule==='required'&&(!is_string($value)||trim($value)==='')&&!is_numeric($value)){$errors[$field][]='This field is required';break;}if(str_starts_with($rule,'min:')&&is_string($value)&&mb_strlen($value)<(int)substr($rule,4)){$errors[$field][]='Minimum length not met';}if($rule==='email'&&$value!==null&&!filter_var($value,FILTER_VALIDATE_EMAIL)){$errors[$field][]='A valid email address is required';}}}return $errors;}}

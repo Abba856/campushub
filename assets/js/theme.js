@@ -1,0 +1,1 @@
+window.Theme={init(){const t=CampusStorage.get('campushub-theme','light');document.documentElement.classList.toggle('dark',t==='dark')},toggle(){const d=document.documentElement.classList.toggle('dark');CampusStorage.set('campushub-theme',d?'dark':'light');return d}};
